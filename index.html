@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nisarg Gandhi</title>
+<meta name="description" content="Nisarg Gandhi, B.Tech CSE at Nirma University. Looking for an AI/ML internship for summer 2027.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="https://github.com/nisarg-gandhi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #ecebe6;
+    --muted: #8a8a85;
+    --dim: #5a5a56;
+    --line: #1c1c1b;
+    --pen: #e5484d;     /* red pen */
+    --ok: #46c27a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 40px; }
+  body { background: var(--bg); color: var(--fg); font: 14px/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  .hand { font-family: Caveat, cursive; color: var(--pen); }
+  ::selection { background: var(--pen); color: #fff; }
+
+  /* ---------- layout: sidebar + column ---------- */
+  .layout { display: grid; grid-template-columns: 1fr 600px 1fr; gap: 56px; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  aside { position: sticky; top: 0; height: 100vh; padding: 64px 0; display: flex; flex-direction: column; align-items: flex-end; }
+  aside nav { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  aside a { text-decoration: none; color: var(--muted); position: relative; padding: 1px 0; transition: color .15s; }
+  aside a:hover, aside a.on { color: var(--fg); }
+  aside a svg { position: absolute; left: -4px; right: -4px; bottom: -3px; width: calc(100% + 8px); height: 8px; overflow: visible; }
+  aside a svg path { fill: none; stroke: var(--pen); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .35s ease, opacity .1s; }
+  aside a.on svg path { stroke-dashoffset: 0; opacity: 1; }
+  aside .sep { width: 14px; height: 1px; background: var(--dim); margin: 14px 0; }
+  aside .resume { margin-top: auto; font-size: 12.5px; }
+  main { padding: 64px 0 80px; min-width: 0; }
+
+  /* ---------- hero doodle ---------- */
+  .doodle { width: 100%; height: auto; display: block; margin-bottom: 28px; overflow: visible; }
+  .doodle .ink { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .doodle .red { fill: none; stroke: var(--pen); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .doodle .dash { stroke-dasharray: 4 5; }
+  .doodle text { font-family: "Geist Mono", monospace; font-size: 12px; fill: var(--fg); }
+  .doodle text.h { font-family: Caveat, cursive; font-size: 17px; fill: var(--pen); }
+  .doodle text.c { font-family: Caveat, cursive; font-size: 16px; fill: var(--dim); }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s ease forwards; }
+  .fade { opacity: 0; animation: fade .6s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* ---------- intro ---------- */
+  h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.3; }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 22px; font-size: 12.5px; color: var(--muted); }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(70,194,122,.55); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 6px rgba(70,194,122,0); } 100% { box-shadow: 0 0 0 0 rgba(70,194,122,0); } }
+  .prose p { color: var(--muted); }
+  .prose p + p { margin-top: 12px; }
+  .prose a, .prose b { color: var(--fg); font-weight: 400; }
+  .prose a { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+  .prose a:hover { text-decoration-color: var(--pen); }
+
+  /* buttons: a red-pen circle draws around on hover */
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px; border: 1px solid #2a2a28; border-radius: 6px; font-size: 12.5px; font-weight: 500; text-decoration: none; color: var(--fg); }
+  .btn.solid { background: var(--fg); color: #000; border-color: var(--fg); }
+  .btn svg.ring { position: absolute; inset: -9px -12px; width: calc(100% + 24px); height: calc(100% + 18px); overflow: visible; pointer-events: none; }
+  .btn svg.ring path { fill: none; stroke: var(--pen); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .45s ease, opacity .1s; }
+  .btn:hover svg.ring path, .btn:focus-visible svg.ring path { stroke-dashoffset: 0; opacity: 1; }
+  .btn .ico { width: 14px; height: 14px; }
+  .btn .arr { color: var(--dim); font-size: 11px; }
+
+  /* ---------- sections ---------- */
+  section { padding-top: 72px; }
+  h2 { font-size: 12px; font-weight: 400; letter-spacing: .08em; color: var(--dim); margin-bottom: 14px; }
+  h2::before { content: "/ "; }
+
+  /* project rows (details/summary) */
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; padding: 16px 0; align-items: baseline; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary .n { color: var(--dim); font-size: 12px; }
+  summary .t { font-weight: 500; }
+  summary .d { display: block; color: var(--muted); margin-top: 2px; }
+  summary .m { font-size: 12px; color: var(--muted); white-space: nowrap; text-align: right; }
+  summary .m b { color: var(--fg); font-weight: 500; }
+  summary .tog { display: block; color: var(--dim); font-size: 11px; margin-top: 4px; transition: color .15s; }
+  summary:hover .t { color: #fff; }
+  summary:hover .tog { color: var(--pen); }
+  details[open] summary .tog .o { display: none; }
+  details:not([open]) summary .tog .c { display: none; }
+
+  /* margin note in red pen */
+  .note { position: absolute; left: calc(100% + 18px); top: 8px; width: 150px; font-size: 19px; line-height: 1.05; transform: rotate(-4deg); pointer-events: none; }
+  .note svg { display: block; width: 46px; height: 22px; margin: 0 0 2px -26px; overflow: visible; }
+  .note svg path { fill: none; stroke: var(--pen); stroke-width: 1.4; stroke-linecap: round; }
+
+  .body { padding: 0 0 26px 46px; }
+  .body p { color: var(--muted); }
+  .body p + p { margin-top: 10px; }
+  .body b { color: var(--fg); font-weight: 400; }
+  .stack { font-size: 11.5px; color: var(--dim); margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 6px; font: 12px "Geist Mono", monospace; }
+  th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+  th { color: var(--dim); font-weight: 400; }
+  td { color: var(--muted); }
+  tr.best td { color: var(--fg); }
+  tr.best td:nth-child(2) { position: relative; }
+  tr.best td:nth-child(2) svg { position: absolute; inset: -4px -6px; width: calc(100% + 12px); height: calc(100% + 8px); overflow: visible; }
+  tr.best td:nth-child(2) svg path { fill: none; stroke: var(--pen); stroke-width: 1.4; stroke-linecap: round; }
+  .tw { overflow-x: auto; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 14px 0 4px; }
+  .stats div { font: 12px "Geist Mono", monospace; color: var(--muted); }
+  .stats b { display: block; font-size: 20px; color: var(--fg); font-weight: 500; }
+  figure { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #0b0b0a; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 12px; color: var(--dim); padding: 8px 12px; border-top: 1px solid var(--line); }
+  pre { margin-top: 14px; padding: 14px 16px; background: #0b0b0a; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; font: 12px/1.65 "Geist Mono", monospace; color: var(--muted); }
+  pre .c { color: var(--dim); }
+  pre .r { color: var(--pen); }
+  .repo { display: inline-block; margin-top: 14px; font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--dim); }
+  .repo:hover { color: var(--fg); border-color: var(--pen); }
+
+  /* also / tools */
+  .rows a.row { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .rows a.row:last-child { border-bottom: 1px solid var(--line); }
+  .rows .n { color: var(--dim); font-size: 12px; }
+  .rows .t { font-weight: 500; }
+  .rows .d { display: block; color: var(--muted); }
+  .rows .x { color: var(--dim); font-size: 12px; }
+  .rows a.row:hover .t { color: #fff; }
+  .rows a.row:hover .x { color: var(--pen); }
+  .tools { display: grid; grid-template-columns: 90px 1fr; gap: 8px 16px; font-size: 13px; }
+  .tools dt { color: var(--dim); font-family: "Geist Mono", monospace; font-size: 12px; padding-top: 1px; }
+  .tools dd { color: var(--muted); }
+
+  .contact p { color: var(--muted); max-width: 460px; }
+  .contact .big { font-size: 20px; color: var(--fg); letter-spacing: -0.02em; margin-bottom: 8px; }
+  .contact .big .hand { font-size: 26px; }
+  footer { margin-top: 88px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--dim); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) { .note { display: none; } }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
+    aside { position: sticky; top: 0; z-index: 5; height: auto; padding: 12px 0; background: rgba(0,0,0,.88); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); align-items: stretch; }
+    aside nav { flex-direction: row; gap: 16px; overflow-x: auto; }
+    aside .sep, aside .resume, aside .third { display: none; }
+    main { padding-top: 32px; }
+    .body { padding-left: 0; }
+    summary { grid-template-columns: 28px 1fr; }
+    summary .m { grid-column: 2; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .draw, .fade { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .status i { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <nav id="nav">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#also">also built</a>
+      <a href="#tools">tools</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <span class="sep"></span>
+    <nav class="third">
+      <a href="https://github.com/nisarg-gandhi">github ↗</a>
+      <a href="https://www.linkedin.com/in/gandhi-nisarg">linkedin ↗</a>
+    </nav>
+    <!-- add resume.pdf next to index.html, then uncomment:
+    <a class="resume" href="resume.pdf">resume ↗</a>
+    -->
+  </aside>
+
+  <main>
+    <!-- ===== about ===== -->
+    <section id="about" style="padding-top:0">
+      <!-- red-pen doodle: the micrograd example graph, forward values in ink, gradients in red -->
+      <svg class="doodle" viewBox="0 0 600 190" role="img" aria-label="Hand-drawn computation graph: a times b plus c equals d, with gradients flowing back">
+        <!-- nodes -->
+        <path class="ink draw" pathLength="1" style="animation-delay:.05s" d="M14 22 Q60 18 104 21 Q107 38 103 55 Q58 58 15 54 Q11 38 14 22Z"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.15s" d="M14 104 Q60 100 104 103 Q108 120 103 137 Q58 140 15 136 Q11 120 14 104Z"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.3s"  d="M196 60 C196 44 226 42 228 59 C230 76 198 79 196 61"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.4s"  d="M200 140 Q246 136 290 139 Q293 156 289 172 Q244 175 201 172 Q197 156 200 140Z"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.55s" d="M346 98 C346 82 376 80 378 97 C380 114 348 117 346 99"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.7s"  d="M470 80 Q516 76 562 79 Q565 96 561 113 Q515 116 471 112 Q467 96 470 80Z"/>
+        <!-- forward edges -->
+        <path class="ink draw" pathLength="1" style="animation-delay:.8s"  d="M106 38 Q150 40 192 56 M184 50 L193 57 L183 61"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.85s" d="M106 120 Q152 112 194 70 M185 72 L195 68 L193 79"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.9s"  d="M230 62 Q290 66 343 92 M334 86 L344 93 L333 97"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:.95s" d="M292 154 Q322 140 345 108 M336 111 L346 106 L345 117"/>
+        <path class="ink draw" pathLength="1" style="animation-delay:1s"   d="M380 97 Q424 96 466 96 M458 91 L467 96 L458 101"/>
+        <!-- backward pass in red -->
+        <path class="red dash draw" pathLength="1" style="animation-delay:1.5s" d="M470 118 Q420 150 378 112"/>
+        <path class="red dash draw" pathLength="1" style="animation-delay:1.7s" d="M344 76 Q300 30 226 46"/>
+        <path class="red dash draw" pathLength="1" style="animation-delay:1.9s" d="M196 48 Q150 6 100 18"/>
+        <!-- labels -->
+        <g class="fade" style="animation-delay:.6s">
+          <text x="28" y="43">a = 2.0</text>
+          <text x="24" y="125">b = −3.0</text>
+          <text x="207" y="65">×</text>
+          <text x="214" y="161">c = 10.0</text>
+          <text x="357" y="102">+</text>
+          <text x="487" y="101">d = 4.0</text>
+        </g>
+        <g class="fade" style="animation-delay:2.1s">
+          <text class="h" x="40" y="77">grad −3</text>
+          <text class="h" x="40" y="160">grad 2</text>
+          <text class="h" x="226" y="196">grad 1</text>
+          <text class="h" x="492" y="137">d.backward()</text>
+          <text class="c" x="420" y="30">from my micrograd-cpp ↓</text>
+        </g>
+      </svg>
+
+      <h1>Nisarg Gandhi</h1>
+      <div class="status mono"><i></i>open to AI/ML internships · summer 2027</div>
+
+      <div class="prose">
+        <p>I'm a <b>B.Tech CSE</b> student at <b>Nirma University</b>, graduating in 2028, and I'm looking for an <b>AI/ML internship</b> for summer 2027.</p>
+        <p>I got into machine learning by writing the pieces myself: first an <a href="https://github.com/nisarg-gandhi/micrograd-cpp">autograd engine in C++</a> (the graph above is its README example), then a <a href="https://github.com/nisarg-gandhi/cifar-diffusion-scratch">diffusion model</a> without the diffusers library, so I'd know what the libraries do for me.</p>
+        <p>Lately I care more about what happens after training: how a model behaves under real load, and what quantization or batching actually buys you. I answer those questions with experiments and keep a log of every run, like in <a href="https://github.com/nisarg-gandhi/serving-labs">serving-labs</a>.</p>
+        <p>Outside ML, I build small tools I use myself, like <a href="https://github.com/nisarg-gandhi/desk-widgets">widgets and a habit tracker</a> for my Ubuntu desktop.</p>
+      </div>
+
+      <div class="cta">
+        <a class="btn solid" href="mailto:nisarggandhi.me@gmail.com">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Email
+          <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M52 3 C88 1 99 12 97 22 C95 34 66 39 42 37 C14 35 2 28 3 18 C4 8 22 2 60 4"/></svg>
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/gandhi-nisarg">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn <span class="arr">↗</span>
+          <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M48 4 C84 2 98 13 96 23 C94 35 64 38 40 36 C13 34 3 27 4 17 C5 7 25 3 58 3"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/nisarg-gandhi">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub <span class="arr">↗</span>
+          <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M55 3 C90 3 99 14 96 24 C93 35 62 38 38 36 C12 34 2 26 4 16 C6 6 28 2 62 5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== projects ===== -->
+    <section id="projects">
+      <h2 class="mono">projects</h2>
+
+      <details open>
+        <summary>
+          <span class="n mono">01</span>
+          <span><span class="t">serving-labs</span><span class="d">How fast can a laptop CPU serve a transformer, and what makes it faster?</span><span class="tog mono"><span class="o">+ details</span><span class="c">− close</span></span></span>
+          <span class="m mono"><b>613</b> req/s · p99 <b>79</b> ms</span>
+          <span class="note hand"><svg viewBox="0 0 46 22"><path d="M44 18 Q24 22 6 8 M6 8 L14 8 M6 8 L9 15"/></svg>4× the throughput, 1 point of accuracy</span>
+        </summary>
+        <div class="body">
+          <div class="stack mono">FastAPI · ONNX Runtime · Locust · Docker · Prometheus · Grafana · llama.cpp</div>
+          <p>I served a DistilBERT sentiment model behind FastAPI on my i5 laptop, load-tested it with Locust at 64 users, and changed one thing at a time.</p>
+          <div class="tw"><table>
+            <thead><tr><th>config</th><th>req/s</th><th>p50</th><th>p99</th></tr></thead>
+            <tbody>
+              <tr><td>ONNX Runtime, FP32</td><td>153</td><td>330 ms</td><td>610 ms</td></tr>
+              <tr><td>FP32 + dynamic batching</td><td>222</td><td>230 ms</td><td>320 ms</td></tr>
+              <tr><td>INT8 + dynamic batching</td><td>493</td><td>72 ms</td><td>160 ms</td></tr>
+              <tr class="best"><td>INT8</td><td>613<svg viewBox="0 0 60 30" preserveAspectRatio="none"><path d="M34 2 C56 2 59 12 57 18 C54 28 30 29 16 27 C4 25 1 19 3 12 C5 5 18 1 40 3"/></svg></td><td>43 ms</td><td>79 ms</td></tr>
+            </tbody>
+          </table></div>
+          <p>Dynamic batching helped the FP32 model and <b>slowed the INT8 one</b>: a fast model gains more from answering right away than from waiting to fill a batch.</p>
+          <p>Part two serves Qwen2.5-1.5B with llama.cpp on the same CPU. Generation tops out near <b>30 tokens/s</b> at 4 threads because every token reads all ~1 GB of weights from RAM.</p>
+          <figure>
+            <img src="https://raw.githubusercontent.com/nisarg-gandhi/serving-labs/HEAD/docs/grafana-dashboard.png" alt="Grafana dashboard during a 64-user load test" loading="lazy">
+            <figcaption>Grafana during a 64-user load test.</figcaption>
+          </figure>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/serving-labs">view repo ↗</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="n mono">02</span>
+          <span><span class="t">cifar-diffusion-scratch</span><span class="d">DDPM in plain PyTorch, trained on CIFAR-10.</span><span class="tog mono"><span class="o">+ details</span><span class="c">− close</span></span></span>
+          <span class="m mono">T = <b>1000</b> steps</span>
+        </summary>
+        <div class="body">
+          <div class="stack mono">PyTorch · Weights &amp; Biases · Kaggle T4</div>
+          <p>An implementation of Ho et al. (2020) without the diffusers library: the linear noise schedule, a U-Net with sinusoidal time embeddings and residual blocks, and the 1,000-step reverse sampler. Trained for <b>50 epochs</b> on one Kaggle T4.</p>
+          <figure>
+            <img src="https://raw.githubusercontent.com/nisarg-gandhi/cifar-diffusion-scratch/HEAD/assets/final_grid.png" alt="Images generated by the diffusion model" loading="lazy">
+            <figcaption>Samples after 50 epochs, generated from pure Gaussian noise.</figcaption>
+          </figure>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/cifar-diffusion-scratch">view repo ↗</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="n mono">03</span>
+          <span><span class="t">micrograd-cpp</span><span class="d">A scalar autograd engine in C++14, usable from Python.</span><span class="tog mono"><span class="o">+ details</span><span class="c">− close</span></span></span>
+          <span class="m mono">XOR loss <b>0.002</b></span>
+        </summary>
+        <div class="body">
+          <div class="stack mono">C++14 · pybind11 · CMake</div>
+          <p>Karpathy's micrograd rebuilt in C++. Values form a dynamic graph held together by shared pointers, <span class="mono">backward()</span> runs reverse-mode autodiff over a topological sort, and pybind11 exposes it to Python.</p>
+<pre><span class="c"># python, running the C++ engine</span>
+import micrograd_cpp as mg
+
+a, b, c = mg.Value(2.0), mg.Value(-3.0), mg.Value(10.0)
+d = a * b + c          <span class="c"># 4.0</span>
+d.backward()
+a.grad, b.grad         <span class="c"># (-3.0, 2.0)</span>
+
+<span class="c"># 2-layer MLP on XOR</span>
+step   0 | loss <span class="r">3.94239</span>
+step 500 | loss <span class="r">0.00214</span></pre>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/micrograd-cpp">view repo ↗</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="n mono">04</span>
+          <span><span class="t">stylelens</span><span class="d">Find visually similar fashion products from a photo.</span><span class="tog mono"><span class="o">+ details</span><span class="c">− close</span></span></span>
+          <span class="m mono">P@5 <b>0.764</b></span>
+        </summary>
+        <div class="body">
+          <div class="stack mono">CLIP ViT-B/32 · FAISS · Gradio</div>
+          <p>Upload a photo of a clothing item and get the five most similar products from a 44K-item Myntra catalog. Pretrained CLIP embeds the images, and FAISS finds the nearest ones by cosine similarity. No fine-tuning.</p>
+          <div class="stats">
+            <div><b>0.764</b>Precision@5, 100 queries</div>
+            <div><b>0.17 ms</b>per query with FAISS</div>
+            <div><b>2.8×</b>faster than brute force</div>
+          </div>
+          <figure>
+            <img src="https://raw.githubusercontent.com/nisarg-gandhi/stylelens/HEAD/results/retrieval_examples.png" alt="Query images and their top-5 matches" loading="lazy">
+            <figcaption>Query on the left, top five matches to the right.</figcaption>
+          </figure>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/stylelens">view repo ↗</a>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== also ===== -->
+    <section id="also">
+      <h2 class="mono">also built</h2>
+      <div class="rows">
+        <a class="row" href="https://triage-lilac.vercel.app">
+          <span class="n mono">05</span>
+          <span><span class="t">triage</span><span class="d">Support-ticket routing for SaaS teams. Llama 3.3 classifies each ticket and flags low-confidence ones for a person. FastAPI and React.</span></span>
+          <span class="x mono">live demo ↗</span>
+        </a>
+        <a class="row" href="https://github.com/nisarg-gandhi/desk-widgets">
+          <span class="n mono">06</span>
+          <span><span class="t">desk-widgets</span><span class="d">A GNOME Shell extension: desktop widgets for calendar, system stats, notes and habits, plus a habit-tracker app.</span></span>
+          <span class="x mono">code ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== tools ===== -->
+    <section id="tools">
+      <h2 class="mono">tools I've used in these projects</h2>
+      <dl class="tools">
+        <dt>ml</dt><dd>PyTorch, Hugging Face, CLIP, FAISS, Weights &amp; Biases</dd>
+        <dt>serving</dt><dd>ONNX Runtime, FastAPI, llama.cpp, Docker, Prometheus, Grafana, Locust</dd>
+        <dt>languages</dt><dd>Python, C++, JavaScript</dd>
+        <dt>other</dt><dd>React, pybind11, CMake, Linux</dd>
+      </dl>
+    </section>
+
+    <!-- ===== contact ===== -->
+    <section id="contact" class="contact">
+      <h2 class="mono">contact</h2>
+      <p class="big">Hiring AI/ML interns for summer 2027? <span class="hand">let's talk</span></p>
+      <p>Email is the fastest way to reach me: <a class="mono" style="color:var(--fg)" href="mailto:nisarggandhi.me@gmail.com">nisarggandhi.me@gmail.com</a></p>
+    </section>
+
+    <footer>
+      <span>Nisarg Gandhi · <span id="yr"></span></span>
+      <span class="mono">hand-drawn in SVG, no frameworks</span>
+    </footer>
+  </main>
+  <div></div>
+</div>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // red-pen underline under the active nav item
+  const links = [...document.querySelectorAll("#nav a")];
+  links.forEach(a => a.insertAdjacentHTML("beforeend",
+    '<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M2 5 Q30 2 55 4.5 T98 3.5"/></svg>'));
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { links.forEach(l => l.classList.remove("on")); byId[e.target.id]?.classList.add("on"); }
+    });
+  }, { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
