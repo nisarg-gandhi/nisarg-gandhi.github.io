@@ -141,6 +141,8 @@
   .tools dd { color: var(--muted); }
 
   .contact p { color: var(--muted); max-width: 460px; }
+  /* room below the last section so its heading can scroll up to the nav line */
+  .contact { min-height: 60vh; }
   .contact .big { font-size: 20px; color: var(--fg); letter-spacing: -0.02em; margin-bottom: 8px; }
   .contact .big .hand { font-size: 26px; }
   footer { margin-top: 88px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--dim); }
@@ -406,14 +408,20 @@ step 500 | loss <span class="r">0.00214</span></pre>
   const byId = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
   const setOn = id => { links.forEach(l => l.classList.remove("on")); byId[id]?.classList.add("on"); };
   let lock = null; // while a nav click scrolls, keep the clicked item marked
-  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-  const io = new IntersectionObserver(entries => {
-    if (lock || atBottom()) return;
-    entries.forEach(e => { if (e.isIntersecting) setOn(e.target.id); });
-  }, { rootMargin: "-35% 0px -60% 0px" });
-  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
-  // the last section is too short to reach the band above, so mark it at the page bottom
-  addEventListener("scroll", () => { if (!lock && atBottom()) setOn(links.at(-1).getAttribute("href").slice(1)); }, { passive: true });
+  // the active section is the last one whose heading has scrolled near the top of the screen
+  const sections = [...document.querySelectorAll("main section[id]")];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (lock) return;
+    const line = Math.min(innerHeight * 0.3, 180);
+    let cur = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) cur = s;
+    setOn(cur.id);
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
   links.forEach(a => a.addEventListener("click", () => {
     setOn(a.getAttribute("href").slice(1));
     clearTimeout(lock); lock = setTimeout(() => lock = null, 900);
