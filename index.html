@@ -405,12 +405,20 @@ step 500 | loss <span class="r">0.00214</span></pre>
   links.forEach(a => a.insertAdjacentHTML("beforeend",
     '<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M2 5 Q30 2 55 4.5 T98 3.5"/></svg>'));
   const byId = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const setOn = id => { links.forEach(l => l.classList.remove("on")); byId[id]?.classList.add("on"); };
+  let lock = null; // while a nav click scrolls, keep the clicked item marked
+  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { links.forEach(l => l.classList.remove("on")); byId[e.target.id]?.classList.add("on"); }
-    });
+    if (lock || atBottom()) return;
+    entries.forEach(e => { if (e.isIntersecting) setOn(e.target.id); });
   }, { rootMargin: "-35% 0px -60% 0px" });
   document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+  // the last section is too short to reach the band above, so mark it at the page bottom
+  addEventListener("scroll", () => { if (!lock && atBottom()) setOn(links.at(-1).getAttribute("href").slice(1)); }, { passive: true });
+  links.forEach(a => a.addEventListener("click", () => {
+    setOn(a.getAttribute("href").slice(1));
+    clearTimeout(lock); lock = setTimeout(() => lock = null, 900);
+  }));
 </script>
 </body>
 </html>
