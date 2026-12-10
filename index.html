@@ -38,7 +38,6 @@
   aside a svg path { fill: none; stroke: var(--pen); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .35s ease, opacity .1s; }
   aside a.on svg path { stroke-dashoffset: 0; opacity: 1; }
   aside .sep { width: 14px; height: 1px; background: var(--dim); margin: 14px 0; }
-  aside .resume { margin-top: auto; font-size: 12.5px; }
   main { padding: 64px 0 80px; min-width: 0; }
 
   /* ---------- hero doodle ---------- */
@@ -152,7 +151,7 @@
     .layout { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
     aside { position: sticky; top: 0; z-index: 5; height: auto; padding: 12px 0; background: rgba(0,0,0,.88); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); align-items: stretch; }
     aside nav { flex-direction: row; gap: 16px; overflow-x: auto; }
-    aside .sep, aside .resume, aside .third { display: none; }
+    aside .sep, aside .third { display: none; }
     main { padding-top: 32px; }
     .body { padding-left: 0; }
     summary { grid-template-columns: 28px 1fr; }
@@ -177,10 +176,10 @@
     </nav>
     <span class="sep"></span>
     <nav class="third">
-      <a href="https://github.com/nisarg-gandhi">github ↗</a>
-      <a href="https://www.linkedin.com/in/gandhi-nisarg">linkedin ↗</a>
+      <a href="https://github.com/nisarg-gandhi" target="_blank" rel="noopener">github ↗</a>
+      <a href="https://www.linkedin.com/in/gandhi-nisarg" target="_blank" rel="noopener">linkedin ↗</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">resume ↗</a>
     </nav>
-    <a class="resume" href="resume.pdf">resume ↗</a>
   </aside>
 
   <main>
@@ -228,9 +227,9 @@
 
       <div class="prose">
         <p>I'm a <b>B.Tech CSE</b> student at <b>Nirma University</b>, graduating in 2028, and I'm looking for an <b>AI/ML internship</b> for summer 2027.</p>
-        <p>I got into machine learning by writing the pieces myself: first an <a href="https://github.com/nisarg-gandhi/micrograd-cpp">autograd engine in C++</a> (the graph above is its README example), then a <a href="https://github.com/nisarg-gandhi/cifar-diffusion-scratch">diffusion model</a> without the diffusers library, so I'd know what the libraries do for me.</p>
-        <p>Lately I care more about what happens after training: how a model behaves under real load, and what quantization or batching actually buys you. I answer those questions with experiments and keep a log of every run, like in <a href="https://github.com/nisarg-gandhi/serving-labs">serving-labs</a>.</p>
-        <p>Outside ML, I build small tools I use myself, like <a href="https://github.com/nisarg-gandhi/desk-widgets">widgets and a habit tracker</a> for my Ubuntu desktop.</p>
+        <p>I got into machine learning by writing the pieces myself: first an <a href="https://github.com/nisarg-gandhi/micrograd-cpp" target="_blank" rel="noopener">autograd engine in C++</a> (the graph above is its README example), then a <a href="https://github.com/nisarg-gandhi/cifar-diffusion-scratch" target="_blank" rel="noopener">diffusion model</a> without the diffusers library, so I'd know what the libraries do for me.</p>
+        <p>Lately I care more about what happens after training: how a model behaves under real load, and what quantization or batching actually buys you. I answer those questions with experiments and keep a log of every run, like in <a href="https://github.com/nisarg-gandhi/serving-labs" target="_blank" rel="noopener">serving-labs</a>.</p>
+        <p>Outside ML, I build small tools I use myself, like <a href="https://github.com/nisarg-gandhi/desk-widgets" target="_blank" rel="noopener">widgets and a habit tracker</a> for my Ubuntu desktop.</p>
       </div>
 
       <div class="cta">
@@ -239,17 +238,17 @@
           Email
           <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M52 3 C88 1 99 12 97 22 C95 34 66 39 42 37 C14 35 2 28 3 18 C4 8 22 2 60 4"/></svg>
         </a>
-        <a class="btn" href="resume.pdf">
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
           Resume
           <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M50 3 C86 2 99 13 96 23 C93 35 63 38 40 36 C13 34 3 27 4 17 C5 7 24 2 59 4"/></svg>
         </a>
-        <a class="btn" href="https://www.linkedin.com/in/gandhi-nisarg">
+        <a class="btn" href="https://www.linkedin.com/in/gandhi-nisarg" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           LinkedIn <span class="arr">↗</span>
           <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M48 4 C84 2 98 13 96 23 C94 35 64 38 40 36 C13 34 3 27 4 17 C5 7 25 3 58 3"/></svg>
         </a>
-        <a class="btn" href="https://github.com/nisarg-gandhi">
+        <a class="btn" href="https://github.com/nisarg-gandhi" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
           GitHub <span class="arr">↗</span>
           <svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M55 3 C90 3 99 14 96 24 C93 35 62 38 38 36 C12 34 2 26 4 16 C6 6 28 2 62 5"/></svg>
@@ -286,7 +285,7 @@
             <img src="https://raw.githubusercontent.com/nisarg-gandhi/serving-labs/HEAD/docs/grafana-dashboard.png" alt="Grafana dashboard during a 64-user load test" loading="lazy">
             <figcaption>Grafana during a 64-user load test.</figcaption>
           </figure>
-          <a class="repo mono" href="https://github.com/nisarg-gandhi/serving-labs">view repo ↗</a>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/serving-labs" target="_blank" rel="noopener">view repo ↗</a>
         </div>
       </details>
 
@@ -303,7 +302,7 @@
             <img src="https://raw.githubusercontent.com/nisarg-gandhi/cifar-diffusion-scratch/HEAD/assets/final_grid.png" alt="Images generated by the diffusion model" loading="lazy">
             <figcaption>Samples after 50 epochs, generated from pure Gaussian noise.</figcaption>
           </figure>
-          <a class="repo mono" href="https://github.com/nisarg-gandhi/cifar-diffusion-scratch">view repo ↗</a>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/cifar-diffusion-scratch" target="_blank" rel="noopener">view repo ↗</a>
         </div>
       </details>
 
@@ -327,7 +326,7 @@ a.grad, b.grad         <span class="c"># (-3.0, 2.0)</span>
 <span class="c"># 2-layer MLP on XOR</span>
 step   0 | loss <span class="r">3.94239</span>
 step 500 | loss <span class="r">0.00214</span></pre>
-          <a class="repo mono" href="https://github.com/nisarg-gandhi/micrograd-cpp">view repo ↗</a>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/micrograd-cpp" target="_blank" rel="noopener">view repo ↗</a>
         </div>
       </details>
 
@@ -349,7 +348,7 @@ step 500 | loss <span class="r">0.00214</span></pre>
             <img src="https://raw.githubusercontent.com/nisarg-gandhi/stylelens/HEAD/results/retrieval_examples.png" alt="Query images and their top-5 matches" loading="lazy">
             <figcaption>Query on the left, top five matches to the right.</figcaption>
           </figure>
-          <a class="repo mono" href="https://github.com/nisarg-gandhi/stylelens">view repo ↗</a>
+          <a class="repo mono" href="https://github.com/nisarg-gandhi/stylelens" target="_blank" rel="noopener">view repo ↗</a>
         </div>
       </details>
     </section>
@@ -358,12 +357,12 @@ step 500 | loss <span class="r">0.00214</span></pre>
     <section id="also">
       <h2 class="mono">also built</h2>
       <div class="rows">
-        <a class="row" href="https://triage-lilac.vercel.app">
+        <a class="row" href="https://triage-lilac.vercel.app" target="_blank" rel="noopener">
           <span class="n mono">05</span>
           <span><span class="t">triage</span><span class="d">Support-ticket routing for SaaS teams. Llama 3.3 classifies each ticket and flags low-confidence ones for a person. FastAPI and React.</span></span>
           <span class="x mono">live demo ↗</span>
         </a>
-        <a class="row" href="https://github.com/nisarg-gandhi/desk-widgets">
+        <a class="row" href="https://github.com/nisarg-gandhi/desk-widgets" target="_blank" rel="noopener">
           <span class="n mono">06</span>
           <span><span class="t">desk-widgets</span><span class="d">A GNOME Shell extension: desktop widgets for calendar, system stats, notes and habits, plus a habit-tracker app.</span></span>
           <span class="x mono">code ↗</span>
@@ -385,7 +384,7 @@ step 500 | loss <span class="r">0.00214</span></pre>
     <!-- ===== contact ===== -->
     <section id="contact" class="contact">
       <h2 class="mono">contact</h2>
-      <p class="big">Hiring AI/ML interns for summer 2027? <span class="hand">let's talk</span></p>
+      <p class="big">Hiring an AI/ML intern for summer 2027? <span class="hand">let's talk</span></p>
       <p>Email is the fastest way to reach me: <a class="mono" style="color:var(--fg)" href="mailto:nisarggandhi.me@gmail.com">nisarggandhi.me@gmail.com</a></p>
     </section>
 
