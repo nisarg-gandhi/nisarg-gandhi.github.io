@@ -293,15 +293,15 @@
         <summary>
           <span class="n mono">02</span>
           <span><span class="t">stylelens</span><span class="d">Find visually similar fashion products from a photo.</span><span class="tog mono"><span class="o">+ details</span><span class="c">− close</span></span></span>
-          <span class="m mono">P@5 <b>0.764</b></span>
+          <span class="m mono">P@5 <b>0.811</b></span>
         </summary>
         <div class="body">
-          <div class="stack mono">CLIP ViT-B/32 · FAISS · Gradio</div>
-          <p>Upload a photo of a clothing item and get the five most similar products from a 44K-item Myntra catalog. Pretrained CLIP embeds the images, and FAISS finds the nearest ones by cosine similarity. No fine-tuning.</p>
+          <div class="stack mono">CLIP ViT-B/32 · PyTorch · FAISS · Gradio</div>
+          <p>Give it a photo of a product and it finds the five most similar items in a 44K-item Myntra catalog. Pretrained CLIP embeds the images, and a small layer trained on top pulls items of the same product type closer together. Duplicate products are grouped before splitting, so no test item is a copy of a training item.</p>
           <div class="stats">
-            <div><b>0.764</b>Precision@5, 100 queries</div>
-            <div><b>0.17 ms</b>per query with FAISS</div>
-            <div><b>2.8×</b>faster than brute force</div>
+            <div><b>0.759 → 0.811</b>Precision@5, 1,000 test queries</div>
+            <div><b>3 seeds</b>agree within 0.003</div>
+            <div><b>~0.75</b>same layer, untrained</div>
           </div>
           <figure>
             <img src="https://raw.githubusercontent.com/nisarg-gandhi/stylelens/HEAD/results/retrieval_examples.png" alt="Query images and their top-5 matches" loading="lazy">
